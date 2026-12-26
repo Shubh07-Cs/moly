@@ -1276,9 +1276,19 @@ export interface RanRelease {
   updatedFrom: string | null
 }
 
+export const SWEPT_AREAS = ['partitions', 'checks', 'media', 'images'] as const
+export type SweptArea = (typeof SWEPT_AREAS)[number]
+
+// Set once a damaged state file was recovered: what each sweep found unlisted on its first run
+// since, which no sweep deletes.
+export interface StateRecovery {
+  kept: Partial<Record<SweptArea, string[]>>
+}
+
 export interface AppState {
   // Written by Soft quit and Quit now, read once by the next launch.
   closedByQuit?: boolean
+  recovery?: StateRecovery
   agentProcesses: AgentProcess[]
   version: 2
   mcpServers: McpServerConfig[]
@@ -1607,6 +1617,8 @@ export interface DeletionPreview {
   losses: TaskLoss[]
   // Ids of projects whose repository folder is gone: their tasks have no branch to lose and no loss.
   missingRepos: string[]
+  // Changes whenever another worktree, file or commit would be lost, even at the same counts.
+  fingerprint: string
 }
 
 export type ExistingTaskSource =
@@ -1926,7 +1938,8 @@ export interface MolyApi {
   saveLocalMergePatch(taskId: string): Promise<void>
   openProjectFolder(projectId: string): Promise<void>
   deletionPreview(target: DeletionTarget): Promise<DeletionPreview>
-  deleteTarget(target: DeletionTarget): Promise<void>
+  // Deletes nothing and returns the new preview when the losses no longer match the fingerprint.
+  deleteTarget(target: DeletionTarget, seenFingerprint: string): Promise<DeletionPreview | null>
   listTickets(
     projectId: string,
     o?: { allGithub?: boolean; githubOnly?: boolean }
