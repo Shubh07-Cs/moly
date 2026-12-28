@@ -924,15 +924,19 @@ describe('readConfig scans and masking', () => {
     expect(maskCommand(command)).toBe(expected)
   })
 
-  it.each([
+it.each([
     'sk-qafixture123',
     'sk-ant-api03-qafixture123',
     'ghp_qafixture123',
     'gho_qafixture123',
+    'ghu_qafixture123',
+    'ghs_qafixture123',
+    'ghr_qafixture123',
     'github_pat_11QAFIXTURE_qafixture123',
     'xoxb-1234-qafixture123',
     'xoxp-1234-qafixture123',
     'lin_api_qafixture123',
+    'lin_oauth_qafixture123',
     'xai-qafixture123',
     'AKIAQAFIXTURE1234567'
   ])('masks the well-known token shape %s anywhere in a command', (token) => {
