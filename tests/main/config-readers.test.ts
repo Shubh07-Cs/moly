@@ -919,7 +919,7 @@ describe('readConfig scans and masking', () => {
       'psql postgres://admin:qa-fixture-secret@db.test:5432/app https://host.test:8443/a@b',
       'psql postgres://admin:***@db.test:5432/app https://host.test:8443/a@b'
     ]
-])('masks command syntax case %#', (command, expected) => {
+  ])('masks command syntax case %#', (command, expected) => {
     expect(maskCommand(command).includes('qa-fixture-secret')).toBe(false)
     expect(maskCommand(command)).toBe(expected)
   })
