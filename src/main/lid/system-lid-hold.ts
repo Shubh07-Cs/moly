@@ -60,7 +60,8 @@ startWatchdog: (lost) =>
         startSleepWatchdog(systemSpawnWatchdog, marker, lost, {
           holders: lidHoldersDir(marker),
           selfPid: o.self.pid
-        }),      log,
+        }),      
+      log,
       onError: o.onError
     }),
     holders: lidHoldersDir(marker),
