@@ -113,7 +113,7 @@ describe('startSleepWatchdog', () => {
   it('starts a shell that waits for the end of its input, checks lid-holders, then switches sleep on and deletes the marker', () => {
     const { spawn } = fakeWatchdog()
     const marker = "/Users/a/Library/Application Support/Moly Lab/it's"
-   const holders = '/Users/a/Library/Application Support/Moly Lab/lid-holders'
+    const holders = '/Users/a/Library/Application Support/Moly Lab/lid-holders'
     startSleepWatchdog(spawn, marker, vi.fn(), { holders, selfPid: 42 })
     expect(spawn).toHaveBeenCalledWith('/bin/sh', [
       '-c',
