@@ -123,9 +123,12 @@ export function watchdogScript(marker: string, options: WatchdogOptions = {}): s
   const ps = shellQuote(cmds.ps)
   const date = shellQuote(cmds.date)
   const awk = shellQuote(cmds.awk)
-  const switchOn = [shellQuote(cmds.sudo), '-n', shellQuote(cmds.pmset), ...DISABLESLEEP_ARGS.on].join(
-    ' '
-  )
+  const switchOn = [
+    shellQuote(cmds.sudo),
+    '-n',
+    shellQuote(cmds.pmset),
+    ...DISABLESLEEP_ARGS.on
+  ].join(' ')
   const skipSelf =
     Number.isSafeInteger(selfPid) && selfPid > 0 ? `[ "$name" = ${selfPid} ] && continue\n    ` : ''
   return [
