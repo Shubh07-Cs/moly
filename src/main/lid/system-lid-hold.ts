@@ -56,8 +56,11 @@ export function systemLidHold(o: SystemLidHoldDeps): LidHold {
       marker,
       permitted: () => existsSync(SUDOERS_FILE),
       powerSource: o.powerSource,
-      startWatchdog: (lost) => startSleepWatchdog(systemSpawnWatchdog, marker, lost),
-      log,
+startWatchdog: (lost) =>
+        startSleepWatchdog(systemSpawnWatchdog, marker, lost, {
+          holders: lidHoldersDir(marker),
+          selfPid: o.self.pid
+        }),      log,
       onError: o.onError
     }),
     holders: lidHoldersDir(marker),
