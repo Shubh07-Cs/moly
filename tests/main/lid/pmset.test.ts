@@ -113,14 +113,21 @@ describe('startSleepWatchdog', () => {
   it('starts a shell that waits for the end of its input, checks lid-holders, then switches sleep on and deletes the marker', () => {
     const { spawn } = fakeWatchdog()
     const marker = "/Users/a/Library/Application Support/Moly Lab/it's"
-    const holders = "/Users/a/Library/Application Support/Moly Lab/lid-holders"
+   const holders = '/Users/a/Library/Application Support/Moly Lab/lid-holders'
     startSleepWatchdog(spawn, marker, vi.fn(), { holders, selfPid: 42 })
-    expect(spawn).toHaveBeenCalledWith('/bin/sh', ['-c', watchdogScript(marker, { holders, selfPid: 42 })])
+    expect(spawn).toHaveBeenCalledWith('/bin/sh', [
+      '-c',
+      watchdogScript(marker, { holders, selfPid: 42 })
+    ])
     const script = spawn.mock.calls[0][1][1]
     expect(script.startsWith('read -r _\n')).toBe(true)
     expect(script).toContain(`holders=${shellQuote(holders)}`)
     expect(script).toContain('[ "$name" = 42 ] && continue')
-    expect(script.endsWith(`'/usr/bin/sudo' -n '/usr/bin/pmset' -a disablesleep 0 && exec '/bin/rm' -f -- '/Users/a/Library/Application Support/Moly Lab/it'\\''s'`)).toBe(true)
+    expect(
+      script.endsWith(
+        `'/usr/bin/sudo' -n '/usr/bin/pmset' -a disablesleep 0 && exec '/bin/rm' -f -- '/Users/a/Library/Application Support/Moly Lab/it'\\''s'`
+      )
+    ).toBe(true)
   })
 
   it('defaults holders next to the marker when options are omitted', () => {
