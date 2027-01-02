@@ -1,4 +1,3 @@
-
 import { t } from '../../renderer/src/strings/t'
 import { codeOf, exitStatus } from '../errno'
 import { runFileSync, spawnProcess, type ChildProcess } from '../process/spawn'
